@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Swarup GL. All Rights Reserved.
+# Unauthorised copying or redistribution of this file is prohibited.
+# https://github.com/Swarupgl
 """
 main_window.py — Main application window with dashboard, grader, and history.
 """
@@ -30,6 +33,9 @@ from app.utils.config import (
 )
 from app.utils import history
 from app.utils.logger import logger
+from app.utils.copyright import (
+    COPYRIGHT_SHORT, COPYRIGHT_FULL, OWNER, VERSION, APP_NAME, GITHUB
+)
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -57,7 +63,7 @@ class MainWindow(ctk.CTk):
 
     # ── Window ───────────────────────────────────────────────────────────────
     def _setup_window(self):
-        self.title("OOP Grader")
+        self.title(f"OOP Grader  —  © 2026 Swarup GL")
         self.geometry("1400x860")
         self.minsize(1000, 640)
         self.resizable(True, True)          # resize / maximise / minimise ✓
@@ -114,6 +120,23 @@ class MainWindow(ctk.CTk):
             text_color=COLOR_DIM,
         ).pack(side="left", padx=14)
 
+        # Copyright label (always visible, right side)
+        ctk.CTkLabel(
+            inner, text=f"© 2026 Swarup GL",
+            font=ctk.CTkFont("Segoe UI", 9),
+            text_color=COLOR_DIM,
+        ).pack(side="right", padx=(6, 0))
+
+        # About button
+        ctk.CTkButton(
+            inner, text="About",
+            font=ctk.CTkFont("Segoe UI", 10),
+            fg_color="transparent", hover_color=COLOR_HIGHLIGHT,
+            text_color=COLOR_DIM, border_color=COLOR_BORDER,
+            border_width=1, corner_radius=4, height=24, width=52,
+            command=self._show_about,
+        ).pack(side="right", padx=4)
+
         # Nav buttons
         self._btn_nav_dash = ctk.CTkButton(
             inner, text="Dashboard",
@@ -122,7 +145,7 @@ class MainWindow(ctk.CTk):
             text_color="white", corner_radius=4, height=28, width=90,
             command=self._show_dashboard,
         )
-        self._btn_nav_dash.pack(side="right", padx=(8, 0))
+        self._btn_nav_dash.pack(side="right", padx=(8, 8))
 
         self._btn_nav_grader = ctk.CTkButton(
             inner, text="Grader",
@@ -149,6 +172,59 @@ class MainWindow(ctk.CTk):
         self._grader_frame.pack(fill="both", expand=True)
         self._btn_nav_grader.configure(fg_color=COLOR_PRIMARY, text_color="white")
         self._btn_nav_dash.configure(fg_color=COLOR_HIGHLIGHT, text_color=COLOR_DIM)
+
+    def _show_about(self):
+        """About / Copyright dialog — modal."""
+        win = ctk.CTkToplevel(self)
+        win.title("About OOP Grader")
+        win.geometry("460x370")
+        win.resizable(False, False)
+        win.configure(fg_color=COLOR_PANEL)
+        win.grab_set()
+        win.lift()
+
+        ctk.CTkLabel(
+            win, text="🎓  OOP Grader",
+            font=ctk.CTkFont("Segoe UI", 22, "bold"),
+            text_color=COLOR_TEXT,
+        ).pack(pady=(24, 4))
+
+        ctk.CTkLabel(
+            win, text=f"Version {VERSION}  —  Hospital Patient Billing Grader",
+            font=ctk.CTkFont("Segoe UI", 10),
+            text_color=COLOR_DIM,
+        ).pack(pady=(0, 16))
+
+        box = ctk.CTkFrame(win, fg_color=COLOR_CARD,
+                           corner_radius=8, border_width=1,
+                           border_color=COLOR_BORDER)
+        box.pack(fill="both", expand=True, padx=28, pady=(0, 16))
+
+        ctk.CTkLabel(
+            box,
+            text=(
+                f"Copyright © 2026  {OWNER}\n"
+                f"All Rights Reserved.\n\n"
+                f"This software is the exclusive intellectual\n"
+                f"property of {OWNER}.\n\n"
+                f"Unauthorised copying, modification, redistribution\n"
+                f"or commercial use of this application or its source\n"
+                f"code is strictly prohibited without prior written\n"
+                f"permission from the author.\n\n"
+                f"GitHub: {GITHUB}"
+            ),
+            font=ctk.CTkFont("Segoe UI", 11),
+            text_color=COLOR_TEXT,
+            justify="center",
+        ).pack(expand=True, pady=16, padx=20)
+
+        ctk.CTkButton(
+            win, text="Close",
+            font=ctk.CTkFont("Segoe UI", 11, "bold"),
+            fg_color=COLOR_PRIMARY, hover_color=COLOR_PRIMARY_H,
+            text_color="white", corner_radius=6, height=32, width=100,
+            command=win.destroy,
+        ).pack(pady=(0, 18))
 
     def _load_session_folder(self, folder: str):
         """Called from dashboard when a previous session is clicked."""

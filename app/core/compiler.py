@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Swarup GL. All Rights Reserved.
+# Unauthorised copying or redistribution of this file is prohibited.
+# https://github.com/Swarupgl
 """
 compiler.py — Java compilation and execution via subprocess.
 """

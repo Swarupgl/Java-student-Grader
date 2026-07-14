@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Swarup GL. All Rights Reserved.
+# Unauthorised copying or redistribution of this file is prohibited.
+# https://github.com/Swarupgl
 """
 plagiarism_panel.py — UI panel that shows plagiarism check results.
 Uses a tk.Text-based table (MUCH faster than individual CTk widgets).

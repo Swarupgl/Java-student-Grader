@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Swarup GL. All Rights Reserved.
+# Unauthorised copying or redistribution of this file is prohibited.
+# https://github.com/Swarupgl
 """
 detail_panel.py — Shows source code and scoring breakdown for a selected student.
 """

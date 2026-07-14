@@ -4,7 +4,7 @@
 <img src="https://img.shields.io/badge/CustomTkinter-GUI-5C6BC0?style=for-the-badge&logo=tkinter&logoColor=white"/>
 <img src="https://img.shields.io/badge/Java-Grader-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
 <img src="https://img.shields.io/badge/Windows-11-0078D4?style=for-the-badge&logo=windows&logoColor=white"/>
-<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Copyright-%C2%A9%202026%20Swarup%20GL-red?style=for-the-badge"/>
 
 <br/><br/>
 
@@ -14,9 +14,7 @@
 
 *Built for Teaching Assistants — grade 100+ students in seconds, not hours.*
 
-<br/>
-
-![App Screenshot Placeholder](https://via.placeholder.com/900x500/1E1E1E/569CD6?text=OOP+Grader+%E2%80%94+Smart+Dashboard)
+**© 2026 Swarup GL — All Rights Reserved**
 
 </div>
 
@@ -44,63 +42,18 @@ No more manually reading 100 Java files. No more copy-paste grading. Just point 
 
 ---
 
-## 🖥️ Screenshots
-
-<details>
-<summary><b>📋 Dashboard — Previous Sessions</b></summary>
-<br/>
-
-The welcome screen lists all previous grading runs with date, folder, student count, compiled count, and average score. Click any row to reload that session.
-
-```
-Date              Folder          Total   Compiled   Avg Score
-2026-06-02 22:00  Oop_mid_25      105     98         61.4%
-2026-05-28 14:30  Oop_mid_25      105     95         58.2%
-```
-
-</details>
-
-<details>
-<summary><b>⚡ Grader View — Results Table</b></summary>
-<br/>
-
-Each student row shows:  
-`# | Roll No | File | Compiled | Logic/100 | Exec/100 | Final | Grade | OPD✔ | InP✔ | Crit✔ | Status`
-
-Click any row → the **Score Breakdown** panel opens below showing exactly which criteria passed/failed and **why**.
-
-</details>
-
-<details>
-<summary><b>🔍 Plagiarism Tab</b></summary>
-<br/>
-
-After grading, click **Check Plagiarism** to run a pairwise similarity check across all student files. Results are sorted by similarity percentage:
-
-| Risk | Threshold | Color |
-|------|-----------|-------|
-| 🔴 High | ≥ 80% | Red |
-| 🟠 Medium | ≥ 60% | Orange |
-| ⚫ Low | ≥ 30% | Grey |
-
-Use the slider to adjust the minimum threshold and filter results.
-
-</details>
-
----
-
 ## 🏗️ Project Architecture
 
 ```
 oop_grader/
-├── main.py                    # Entry point
+├── main.py                    # Entry point (includes copyright verification)
 ├── requirements.txt           # Python dependencies
 ├── Build Windows App.bat      # One-click .exe builder
 ├── Run Grader.bat             # Quick launcher
 │
 └── app/
     ├── core/
-    │   ├── analyzer.py        # Static OOP logic analysis (regex + AST patterns)
+    │   ├── analyzer.py        # Static OOP logic analysis
     │   ├── compiler.py        # javac compile + java runtime execution
     │   ├── grader.py          # Orchestrates all students (threaded worker)
     │   ├── plagiarism.py      # N-gram Jaccard similarity engine
@@ -110,12 +63,13 @@ oop_grader/
     │   ├── main_window.py     # Main app window, navigation, result table
     │   ├── dashboard.py       # Session history welcome screen
     │   ├── detail_panel.py    # Per-student Score Breakdown + Source Code viewer
-    │   ├── plagiarism_panel.py# Plagiarism results table (tk.Text-based, fast)
+    │   ├── plagiarism_panel.py# Plagiarism results table
     │   └── widgets.py         # Reusable CTk widget components
     │
     └── utils/
         ├── config.py          # Colors, rubric, JDK detection
-        ├── history.py         # Session persistence (~/.oop_grader/history.json)
+        ├── history.py         # Session persistence
+        ├── copyright.py       # Embedded copyright & tamper detection
         └── logger.py          # Thread-safe console logger
 ```
 
@@ -146,18 +100,6 @@ oop_grader/
 $$\text{Final} = (\text{Logic} \times w_L) + (\text{Execution} \times w_E)$$
 
 Default weights: **Logic 50% + Execution 50%** — adjustable via sliders in the UI.
-
-### 📝 Grade Scale
-
-| Grade | Score |
-|-------|-------|
-| A+ | ≥ 90 |
-| A | ≥ 80 |
-| B+ | ≥ 70 |
-| B | ≥ 60 |
-| C | ≥ 50 |
-| D | ≥ 40 |
-| F | < 40 |
 
 ---
 
@@ -219,47 +161,12 @@ Pillow>=10.0.0
 
 ## 📦 Building a Standalone Windows .exe
 
-To share with someone who doesn't have Python:
-
 ```bash
 # Double-click this file OR run in terminal:
 "Build Windows App.bat"
 ```
 
-This will:
-1. Auto-install PyInstaller
-2. Package everything into `dist\OOP Grader\`
-3. Open the output folder automatically
-
-Share the entire `dist\OOP Grader\` folder (zip it first). Your friend just double-clicks `OOP Grader.exe` — no Python, no setup.
-
----
-
-## 📁 Folder Structure for Student Files
-
-The app expects student `.java` files in a flat folder:
-
-```
-Oop_mid_25/
-├── 22BCE001_PatientBilling.java
-├── 22BCE002_HospitalSystem.java
-├── 22BCE003_Patient.java
-├── ...
-```
-
-**Roll number extraction:** The app auto-detects roll numbers from filenames using patterns like `22BCE001`, `21CSE045`, etc.
-
----
-
-## 🤝 Contributing
-
-Feel free to open issues or PRs! Some ideas for future improvements:
-
-- [ ] Support for multiple assignment rubrics
-- [ ] JPlag integration for deeper plagiarism analysis
-- [ ] Email/PDF report generation
-- [ ] Dark/light theme toggle
-- [ ] Batch export with individual student reports
+Share the entire `dist\OOP Grader\` folder (zip it first).
 
 ---
 
@@ -270,16 +177,32 @@ GitHub: [@Swarupgl](https://github.com/Swarupgl)
 
 ---
 
-## 📄 License
+## ⚖️ Copyright & Legal Notice
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+```
+Copyright © 2026 Swarup GL. All Rights Reserved.
+
+This software and its source code are the exclusive intellectual
+property of Swarup GL.
+
+Unauthorised copying, redistribution, modification, sublicensing
+or commercial use of this software, via any medium, is strictly
+prohibited without the express written permission of the author.
+
+The copyright notice embedded in this application may not be
+removed, altered, or obscured by any means.
+
+Contact: https://github.com/Swarupgl
+```
+
+> ⚠️ This project is **NOT open source**. Cloning this repository is permitted for **personal, non-commercial reference only**. Any reproduction, redistribution, or derivative works without written permission from the author is a violation of copyright law.
 
 ---
 
 <div align="center">
 
-Made with ❤️ to save TAs from manual grading hell
+Made with ❤️ by **Swarup GL**
 
-⭐ **Star this repo if it saved you hours of work!** ⭐
+**© 2026 Swarup GL — All Rights Reserved**
 
 </div>
